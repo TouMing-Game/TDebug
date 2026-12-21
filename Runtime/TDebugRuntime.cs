@@ -90,6 +90,8 @@ namespace TDebug
 
         /// <summary>读取历史数量。</summary>
         internal int HistoryCount => _history.Count;
+        /// <summary>本代已收录的最后一条序号。</summary>
+        internal long HistoryWritten => _history.Written;
         /// <summary>历史缓存容量。</summary>
         internal int HistoryCapacity => _history.Capacity;
         /// <summary>当前等待 Flush 的日志数量。</summary>

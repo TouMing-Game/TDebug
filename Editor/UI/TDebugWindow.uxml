@@ -30,42 +30,74 @@
                 <ui:Label text="清除" picking-mode="Ignore" />
             </ui:Button>
         </ui:VisualElement>
+        <ui:VisualElement name="ai-panel" class="ai-panel">
+            <ui:VisualElement class="bar ai-row">
+                <ui:Button name="ai-expand" class="action ai-expand" text="▶  AI 接入" />
+                <ui:Label name="ai-state" text="●  已停止" />
+                <ui:Label name="ai-access" class="ai-badge" text="只读" />
+                <ui:VisualElement class="spacer" />
+                <ui:Label name="ai-notice" class="truncate" />
+                <ui:Button name="ai-start" text="启动服务" class="action primary" />
+            </ui:VisualElement>
+            <ui:VisualElement name="ai-body">
+                <ui:VisualElement class="bar ai-row">
+                    <ui:Label name="ai-url" class="ai-url truncate" />
+                    <ui:Button name="ai-copy" class="action ai-copy">
+                        <ui:VisualElement class="icon copy" picking-mode="Ignore" />
+                        <ui:Label text="复制 AI 链接" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="ai-mcp" class="action ai-copy">
+                        <ui:VisualElement class="icon copy" picking-mode="Ignore" />
+                        <ui:Label text="复制 MCP 地址" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="ai-token" class="action ai-copy">
+                        <ui:VisualElement class="icon copy" picking-mode="Ignore" />
+                        <ui:Label text="复制令牌" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement class="bar ai-row">
+                    <ui:IntegerField name="ai-port" label="端口" class="ai-port" />
+                    <ui:VisualElement class="divider" />
+                    <tdebug:TDebugSwitch name="ai-protect" label="令牌保护" tooltip="停止服务后可修改，启用后需使用 Bearer 令牌" />
+                    <tdebug:TDebugSwitch name="ai-auto" label="自动启动" tooltip="下次打开项目时以只读模式启动" />
+                    <ui:VisualElement class="divider" />
+                    <tdebug:TDebugSwitch name="ai-control" label="允许控制" tooltip="允许修改采集、转发和窗口暂停状态" />
+                    <ui:VisualElement class="spacer" />
+                    <ui:Label name="ai-warning" class="truncate" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
         <ui:VisualElement name="summary" class="bar summary">
-            <ui:VisualElement class="counter">
-                <ui:VisualElement class="icon list" />
-                <ui:Label text="全部" />
-                <ui:Label name="count-all" text="0" class="number" />
-            </ui:VisualElement>
-            <ui:VisualElement class="divider" />
-            <ui:VisualElement class="counter">
-                <ui:VisualElement class="icon severity log-type-log" />
-                <ui:Label text="Log" />
-                <ui:Label name="count-log" text="0" class="number" />
-            </ui:VisualElement>
-            <ui:VisualElement class="divider" />
-            <ui:VisualElement class="counter">
-                <ui:VisualElement class="icon severity log-type-warning" />
-                <ui:Label text="Warning" />
-                <ui:Label name="count-warning" text="0" class="number" />
-            </ui:VisualElement>
-            <ui:VisualElement class="divider" />
-            <ui:VisualElement class="counter">
-                <ui:VisualElement class="icon severity log-type-error" />
-                <ui:Label text="Error" />
-                <ui:Label name="count-error" text="0" class="number" />
-            </ui:VisualElement>
-            <ui:VisualElement class="divider" />
-            <ui:VisualElement class="counter">
-                <ui:VisualElement class="icon severity log-type-exception" />
-                <ui:Label text="Exception" />
-                <ui:Label name="count-exception" text="0" class="number" />
-            </ui:VisualElement>
-            <ui:VisualElement class="divider assert-only" />
-            <ui:VisualElement class="counter assert-only">
-                <ui:VisualElement class="icon severity log-type-assert" />
-                <ui:Label text="Assert" />
-                <ui:Label name="count-assert" text="0" class="number" />
-            </ui:VisualElement>
+            <ui:Button name="filter-all" class="counter filter-all" tooltip="恢复全部类型">
+                <ui:VisualElement class="icon list" picking-mode="Ignore" />
+                <ui:Label text="全部" picking-mode="Ignore" />
+                <ui:Label name="count-all" text="0" class="number" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="filter-log" class="counter filter-log" tooltip="独立开关，可同时选择多个类型">
+                <ui:VisualElement class="icon severity log-type-log" picking-mode="Ignore" />
+                <ui:Label text="Log" picking-mode="Ignore" />
+                <ui:Label name="count-log" text="0" class="number" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="filter-warning" class="counter filter-warning" tooltip="独立开关，可同时选择多个类型">
+                <ui:VisualElement class="icon severity log-type-warning" picking-mode="Ignore" />
+                <ui:Label text="Warning" picking-mode="Ignore" />
+                <ui:Label name="count-warning" text="0" class="number" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="filter-error" class="counter filter-error" tooltip="独立开关，可同时选择多个类型">
+                <ui:VisualElement class="icon severity log-type-error" picking-mode="Ignore" />
+                <ui:Label text="Error" picking-mode="Ignore" />
+                <ui:Label name="count-error" text="0" class="number" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="filter-exception" class="counter filter-exception" tooltip="独立开关，可同时选择多个类型">
+                <ui:VisualElement class="icon severity log-type-exception" picking-mode="Ignore" />
+                <ui:Label text="Exception" picking-mode="Ignore" />
+                <ui:Label name="count-exception" text="0" class="number" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="filter-assert" class="counter assert-only filter-assert" tooltip="独立开关，可同时选择多个类型">
+                <ui:VisualElement class="icon severity log-type-assert" picking-mode="Ignore" />
+                <ui:Label text="Assert" picking-mode="Ignore" />
+                <ui:Label name="count-assert" text="0" class="number" picking-mode="Ignore" />
+            </ui:Button>
             <ui:VisualElement class="spacer" />
             <ui:Label name="summary-visible" text="可见 0 / 总计 0" />
         </ui:VisualElement>
@@ -94,8 +126,6 @@
                 <ui:VisualElement class="divider" />
                 <ui:Label text="最低级别" class="caption" />
                 <ui:IntegerField name="level-field" class="level-field" />
-                <ui:VisualElement class="divider" />
-                <ui:DropdownField name="log-type-filter" class="type-field" tooltip="按日志类型过滤" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement class="content-area">

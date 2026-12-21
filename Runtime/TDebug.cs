@@ -89,7 +89,17 @@ namespace TDebug
         /// <summary>发布稳定快照。</summary>
         internal static void RaiseLogReceived(LoggerSnapshot snapshot) { LogReceived?.Invoke(snapshot); }
         /// <summary>重置播放会话状态。</summary>
-        internal static void ResetRuntime() { _runtime = null; DroppedLogCount = 0; }
+        internal static void ResetRuntime()
+        {
+            _runtime = null;
+            DroppedLogCount = 0;
+            HistoryGeneration = $"{Guid.NewGuid():N}";
+        }
+
+        /// <summary>清空或重建时更新的历史标识，首次创建运行时前也可定位起点。</summary>
+        public static string HistoryGeneration { get; private set; } = $"{Guid.NewGuid():N}";
+        /// <summary>本代累计写入数，不含未达到采集级别的日志。</summary>
+        public static long HistoryWritten => _runtime?.HistoryWritten ?? 0;
         /// <summary>读取历史数量。</summary>
         /// <summary>当前历史快照数量。</summary>
         public static int HistoryCount => _runtime?.HistoryCount ?? 0;
@@ -100,7 +110,11 @@ namespace TDebug
         /// <summary>当前等待 Flush 的日志数量。</summary>
         public static int PendingCount => _runtime?.PendingCount ?? 0;
         /// <summary>清空运行时历史缓存。</summary>
-        public static void ClearHistory() { _runtime?.ClearHistory(); }
+        public static void ClearHistory()
+        {
+            _runtime?.ClearHistory();
+            HistoryGeneration = $"{Guid.NewGuid():N}";
+        }
         /// <summary>立即提交待处理日志，供编辑器工具和测试调用。</summary>
         public static void FlushNow() { _runtime?.Flush(); }
     }

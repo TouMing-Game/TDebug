@@ -130,8 +130,6 @@
     height: 40px;
     background-color: #191d21;
 }
-.summary .divider { margin: 0 2.8%; }
-.summary.with-assert .divider { margin: 0 1.5%; }
 .assert-only { display: none; }
 .with-assert .assert-only { display: flex; }
 .counter .number {
@@ -175,9 +173,9 @@
 .filters .mode-field { width: 15%; min-width: 108px; }
 .filters .stack-field { width: 17%; min-width: 116px; margin-left: 13px; }
 .filters .sort-field { width: 15%; min-width: 94px; }
-.filters .tag-field { width: 14%; }
-.filters .level-field { width: 8%; }
-.filters .type-field { width: 14%; min-width: 110px; }
+.filters .tag-field { width: 17%; }
+.filters .level-field { width: 11%; }
+
 .search { flex-grow: 1; flex-basis: 0; }
 .search .unity-base-field__input { padding-left: 30px; }
 .search .unity-base-text-field__input--placeholder { color: var(--muted); }
@@ -428,7 +426,6 @@
 .compact .detail-scroll .detail-source { font-size: 12px; margin-top: 4px; }
 .compact .bar { padding: 0 8px; }
 .compact .divider { margin: 0 8px; }
-.compact .summary.with-assert .divider { margin: 0 6px; }
 .compact .summary.with-assert { font-size: 12px; }
 .compact .topbar .action, .compact .topbar .tdebug-switch { padding: 0 5px; font-size: 12px; }
 .compact .state-chip { margin-left: 9px; font-size: 12px; }
@@ -457,3 +454,79 @@
 .unity-base-dropdown__item:hover { background-color: #285048; }
 .unity-base-dropdown__label { color: #e4e9ed; font-size: 13px; }
 .unity-base-dropdown__checkmark { -unity-background-image-tint-color: #52e6c0; }
+
+/* 本机服务面板 */
+.ai-panel {
+    flex-shrink: 0;
+    margin: 6px 8px;
+    padding: 3px 9px;
+    border-width: 1px;
+    border-color: #48535b;
+    border-radius: 7px;
+    background-color: #20262b;
+    font-size: 13px;
+}
+.ai-panel .ai-row { height: 33px; padding: 0; }
+.ai-panel .ai-port { width: 112px; margin: 0; }
+.ai-panel .unity-base-field__label { min-width: 36px; width: 36px; }
+.ai-panel .ai-url {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 4px;
+    background-color: #161d21;
+    color: var(--mint);
+}
+.ai-panel .ai-url, .ai-panel .ai-badge, .ai-panel .action.ai-copy {
+    border-width: 1px;
+    border-color: #4a5963;
+}
+.ai-panel .action.ai-copy {
+    margin-left: 7px;
+    background-color: #2a3239;
+    height: 26px;
+    font-size: 13px;
+}
+.ai-panel .action.ai-copy:hover { border-color: var(--mint); background-color: #344447; }
+.ai-panel .action.ai-expand { -unity-font-style: bold; padding: 0 8px 0 2px; margin-right: 5px; }
+.ai-panel .ai-badge {
+    margin-left: 12px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background-color: #303940;
+}
+.ai-panel .online { color: var(--mint); }
+.ai-panel #ai-notice { color: var(--muted); margin-right: 14px; }
+.ai-panel #ai-start { margin: 0; }
+.ai-panel #ai-warning { font-size: 12px; margin-left: 8px; }
+.ai-panel .divider { margin: 0 6px; }
+.ai-panel .tdebug-switch { font-size: 13px; padding: 0 6px; }
+
+/* 可叠加的日志类型过滤 */
+.summary .counter {
+    height: 27px;
+    padding: 0 9px;
+    margin: 0 7px 0 0;
+    flex-direction: row;
+    flex-shrink: 0;
+    border-radius: 5px;
+    border-width: 1px;
+    border-color: #58636b;
+    background-color: #20262b;
+    color: var(--ink);
+    opacity: 0.58;
+}
+.summary .counter .number { margin-left: 7px; font-size: 14px; }
+.summary .counter.selected, .summary .counter:hover, .summary .filter-all { opacity: 1; }
+.summary .filter-all.selected { border-color: #50cbb2; background-color: #18332e; }
+.summary .filter-log.selected { border-color: #63b6f5; background-color: #1c3448; }
+.summary .filter-warning.selected { border-color: #efb942; background-color: #392f1c; }
+.summary .filter-error.selected { border-color: #ed736d; background-color: #402628; }
+.summary .filter-exception.selected { border-color: #b28ae7; background-color: #322941; }
+.summary .filter-assert.selected { border-color: #ec9375; background-color: #39271f; }
+.summary .counter:hover { border-color: #e5f4ff; }
+.summary .counter:active { background-color: #425461; }
+.compact .summary .counter { font-size: 12px; padding: 0 6px; margin-right: 5px; height: 25px; }
+.compact .summary.with-assert .counter { padding: 0 4px; margin-right: 4px; }
+.compact .summary.with-assert .number { margin-left: 4px; font-size: 12px; }

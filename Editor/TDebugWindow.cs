@@ -11,7 +11,7 @@ using UnityEngine.UIElements;
 namespace TDebug.Editor
 {
     /// <summary>使用 UI Toolkit 展示 TDebug 日志、统计和过滤控制的编辑器窗口。</summary>
-    public sealed class TDebugWindow : EditorWindow
+    public sealed partial class TDebugWindow : EditorWindow
     {
         /// <summary>窗口布局资源路径。</summary>
         private const string WindowUxmlPath = "Assets/Plugins/TDebug/Editor/UI/TDebugWindow.uxml";
@@ -25,8 +25,6 @@ namespace TDebug.Editor
         private const double RefreshInterval = 0.15d;
         /// <summary>树行缩进样式支持的最大深度。</summary>
         private const int MaxIndentDepth = 6;
-        /// <summary>全部类型选项文本。</summary>
-        private const string AllTypesChoice = "全部类型";
         /// <summary>Unity 模式选项文本。</summary>
         private const string UnityModeChoice = "Unity";
         /// <summary>树状模式选项文本。</summary>
@@ -90,8 +88,8 @@ namespace TDebug.Editor
         private TextField _tagFilterField;
         /// <summary>文本过滤字段。</summary>
         private TextField _textFilterField;
-        /// <summary>日志类型过滤菜单。</summary>
-        private DropdownField _logTypeFilter;
+        /// <summary>当前启用的日志类型，按位组合。</summary>
+        private LogTypeMask _selectedTypes;
         /// <summary>自动滚动开关。</summary>
         private TDebugSwitch _autoScrollSwitch;
         /// <summary>启用开关。</summary>
@@ -196,7 +194,7 @@ namespace TDebug.Editor
 
         /// <summary>打开 TDebug 窗口。</summary>
         [MenuItem("Window/TDebug")]
-        private static void Open()
+        internal static void Open()
         {
             TDebugWindow window = GetWindow<TDebugWindow>("TDebug");
             window.minSize = new Vector2(820f, 460f);
@@ -205,6 +203,7 @@ namespace TDebug.Editor
         /// <summary>订阅运行时日志和播放模式事件。</summary>
         private void OnEnable()
         {
+            Current = this;
             _settings = TDebugWindowSettings.instance;
             TDebug.LogReceived += OnLogReceived;
             EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
@@ -213,6 +212,8 @@ namespace TDebug.Editor
         /// <summary>退订事件并保存窗口设置。</summary>
         private void OnDisable()
         {
+            if (Current == this)
+                Current = null;
             TDebug.LogReceived -= OnLogReceived;
             EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
 
@@ -249,6 +250,7 @@ namespace TDebug.Editor
             root.RegisterCallback<GeometryChangedEvent>(OnWindowResized);
             ConfigureLists();
             BindEvents();
+            BindAi(root);
             AttachDropdownMenus();
             ApplySettingsToControls();
             ClearDetail();
@@ -337,7 +339,7 @@ namespace TDebug.Editor
             return null;
         }
 
-        /// <summary>判断字段是否是窗口管理的四个下拉之一。</summary>
+        /// <summary>判断字段是否是窗口管理的三个下拉之一。</summary>
         private bool IsWindowDropdown(DropdownField field)
         {
             if (ReferenceEquals(field, _modeMenu))
@@ -346,10 +348,7 @@ namespace TDebug.Editor
             if (ReferenceEquals(field, _stackKeyMenu))
                 return true;
 
-            if (ReferenceEquals(field, _sortMenu))
-                return true;
-
-            return ReferenceEquals(field, _logTypeFilter);
+            return ReferenceEquals(field, _sortMenu);
         }
 
         /// <summary>按字段选项弹出 UI Toolkit 菜单，选中后写回字段值。</summary>
@@ -438,7 +437,6 @@ namespace TDebug.Editor
             _levelField = QueryControl<IntegerField>("level-field");
             _tagFilterField = QueryControl<TextField>("tag-filter-field");
             _textFilterField = QueryControl<TextField>("text-filter-field");
-            _logTypeFilter = QueryControl<DropdownField>("log-type-filter");
             _autoScrollSwitch = QueryControl<TDebugSwitch>("auto-scroll-switch");
             _enabledSwitch = QueryControl<TDebugSwitch>("enabled-switch");
             _forwardSwitch = QueryControl<TDebugSwitch>("forward-switch");
@@ -556,12 +554,14 @@ namespace TDebug.Editor
                 _settings.TextFilter = change.newValue;
                 RebuildView();
             });
-            _logTypeFilter.RegisterValueChangedCallback(change =>
-            {
-                _settings.LogTypeFilter = change.newValue;
-                _settings.Save();
-                RebuildView();
-            });
+            _selectedTypes = ParseTypes(_settings.LogTypeFilter);
+            BindType("all", LogTypeMask.All);
+            BindType("log", LogTypeMask.Log);
+            BindType("warning", LogTypeMask.Warning);
+            BindType("error", LogTypeMask.Error);
+            BindType("exception", LogTypeMask.Exception);
+            BindType("assert", LogTypeMask.Assert);
+            RefreshTypes();
             _autoScrollSwitch.valueChanged += value =>
             {
                 _settings.AutoScroll = value;
@@ -591,8 +591,6 @@ namespace TDebug.Editor
             _stackKeyMenu.SetValueWithoutNotify(FormatStackKeyMode(_settings.StackKeyMode));
             _sortMenu.choices = new List<string> { OldestFirstChoice, NewestFirstChoice };
             _sortMenu.SetValueWithoutNotify(_settings.NewestFirst ? NewestFirstChoice : OldestFirstChoice);
-            _logTypeFilter.choices = new List<string> { AllTypesChoice, "Log", "Warning", "Error", "Exception", "Assert" };
-            _logTypeFilter.SetValueWithoutNotify(_settings.LogTypeFilter);
             _stackSwitch.SetValueWithoutNotify(_settings.Stacking);
             _levelField.SetValueWithoutNotify(_settings.MinLevel);
             _tagFilterField.SetValueWithoutNotify(_settings.TagFilter);
@@ -865,6 +863,61 @@ namespace TDebug.Editor
             _autoScrollSwitch.SetEnabled(!hierarchyMode);
         }
 
+        /// <summary>按 Unity 的日志类型编号映射，每位独立启用。</summary>
+        [Flags]
+        internal enum LogTypeMask
+        {
+            None = 0,
+            Log = 1 << (int)LogType.Log,
+            Warning = 1 << (int)LogType.Warning,
+            Error = 1 << (int)LogType.Error,
+            Exception = 1 << (int)LogType.Exception,
+            Assert = 1 << (int)LogType.Assert,
+            All = Log | Warning | Error | Exception | Assert
+        }
+
+        /// <summary>兼容旧单选名称和“全部类型”，组合值仍沿用原设置字段。</summary>
+        internal static LogTypeMask ParseTypes(string value)
+        {
+            if (Enum.TryParse(value, true, out LogTypeMask mask) && (mask & ~LogTypeMask.All) == 0)
+                return mask;
+            return LogTypeMask.All;
+        }
+
+        /// <summary>绑定单项切换与全部恢复，筛选不会清空其他条件。</summary>
+        private void BindType(string name, LogTypeMask type)
+        {
+            var button = _summary.Q<Button>("filter-" + name);
+            button.clicked += () =>
+            {
+                _selectedTypes = type == LogTypeMask.All ? LogTypeMask.All : _selectedTypes ^ type;
+                _settings.LogTypeFilter = _selectedTypes == LogTypeMask.All ? "全部类型" : _selectedTypes.ToString();
+                _settings.Save();
+                if (_hasSelection && !MatchesFilter(_selectedSnapshot))
+                    ClearDetail();
+                RefreshTypes();
+                RebuildView();
+            };
+        }
+
+        /// <summary>同步类型按钮状态，保留各类型未过滤的数量。</summary>
+        private void RefreshTypes()
+        {
+            SetTypeState("all", LogTypeMask.All);
+            SetTypeState("log", LogTypeMask.Log);
+            SetTypeState("warning", LogTypeMask.Warning);
+            SetTypeState("error", LogTypeMask.Error);
+            SetTypeState("exception", LogTypeMask.Exception);
+            SetTypeState("assert", LogTypeMask.Assert);
+        }
+
+        /// <summary>更新单个按钮的选中样式。</summary>
+        private void SetTypeState(string name, LogTypeMask type)
+        {
+            var button = _summary.Q<Button>("filter-" + name);
+            button.EnableInClassList("selected", (_selectedTypes & type) == type);
+        }
+
         /// <summary>按过滤条件重建可见快照列表。</summary>
         private void BuildVisibleSnapshots()
         {
@@ -890,8 +943,7 @@ namespace TDebug.Editor
             if (snapshot.Level < _settings.MinLevel)
                 return false;
 
-            if (_settings.LogTypeFilter != AllTypesChoice
-                && !string.Equals(snapshot.LogType.ToString(), _settings.LogTypeFilter, StringComparison.OrdinalIgnoreCase))
+            if ((_selectedTypes & (LogTypeMask)(1 << (int)snapshot.LogType)) == 0)
                 return false;
 
             if (!string.IsNullOrEmpty(_settings.TagFilter) && !Contains(snapshot.Tag, _settings.TagFilter))
