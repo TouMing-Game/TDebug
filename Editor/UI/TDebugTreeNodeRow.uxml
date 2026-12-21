@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="TDebugWindow.uss" />
+    <ui:VisualElement name="tree-row-root" class="data-row tree-row-root">
+        <ui:VisualElement class="guide guide-1" picking-mode="Ignore" />
+        <ui:VisualElement class="guide guide-2" picking-mode="Ignore" />
+        <ui:VisualElement class="guide guide-3" picking-mode="Ignore" />
+        <ui:VisualElement class="guide guide-4" picking-mode="Ignore" />
+        <ui:Button name="expand-button" class="expand-button" tooltip="展开或折叠" />
+        <ui:VisualElement class="severity icon" />
+        <ui:Label name="node-icon" text="N" class="badge node-icon" />
+        <ui:Label name="node-name-label" text="Namespace" class="row-title truncate" />
+        <ui:Label name="node-type-label" text="命名空间" class="node-type-label" />
+        <ui:Label name="node-level" class="node-level" />
+        <ui:Label name="node-tag" class="node-tag truncate" />
+        <ui:Label name="node-frame" class="node-frame" />
+        <ui:Label name="node-count-label" text="0" class="node-count-label" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="TDebugWindow.uss" />
+    <ui:VisualElement name="log-row-root" class="data-row log-row-root">
+        <ui:VisualElement class="severity icon" />
+        <ui:Label name="log-type-label" text="LOG" class="badge log-type-label" />
+        <ui:VisualElement class="row-main">
+            <ui:Label name="message-label" text="日志消息" class="row-title truncate" />
+            <ui:VisualElement class="row-meta">
+                <ui:Label name="level-label" text="Lv0" />
+                <ui:Label name="tag-label" text="无标签" class="tag-label truncate" />
+                <ui:Label name="source-label" text="Runtime" class="source-label truncate" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="count-label" class="count-label" />
+        <ui:Label name="frame-label" text="F0" class="frame-label" />
+        <ui:Label name="time-label" text="0.00s" class="time-label" />
+    </ui:VisualElement>
+</ui:UXML>

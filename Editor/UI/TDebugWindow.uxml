@@ -1,0 +1,161 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:tdebug="TDebug.Editor">
+    <ui:Style src="TDebugWindow.uss" />
+    <ui:VisualElement name="tdebug-root" class="tdebug-root">
+        <ui:VisualElement class="bar topbar">
+            <ui:VisualElement class="brand">
+                <ui:VisualElement class="icon terminal" />
+            </ui:VisualElement>
+            <ui:Label text="TDebug" class="brand-title" />
+            <ui:Label name="state-label" text="●  编辑模式" class="state-chip" />
+            <ui:VisualElement class="divider" />
+            <tdebug:TDebugSwitch name="enabled-switch" label="启用" value="true" tooltip="关闭后 TDebug 不再创建日志" />
+            <tdebug:TDebugSwitch name="forward-switch" label="转发 Console" value="true" tooltip="是否把日志转发到 Unity Console" />
+            <tdebug:TDebugSwitch name="pause-switch" label="暂停" tooltip="暂停期间日志先缓存，恢复后补入列表" />
+            <ui:VisualElement class="spacer" />
+            <ui:VisualElement class="divider" />
+            <ui:Button name="import-button" class="action" tooltip="导入版本化 TDebug .tlog 文件">
+                <ui:VisualElement class="icon import" picking-mode="Ignore" />
+                <ui:Label text="导入" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="export-button" class="action" tooltip="导出当前窗口中的 TDebug .tlog 文件">
+                <ui:VisualElement class="icon export" picking-mode="Ignore" />
+                <ui:Label text="导出" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="test-button" class="action primary" tooltip="立即写入一组测试日志，确认窗口功能">
+                <ui:VisualElement class="icon send" picking-mode="Ignore" />
+                <ui:Label text="发送自检日志" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="clear-button" class="action" tooltip="清空窗口列表和运行时历史">
+                <ui:VisualElement class="icon clear" picking-mode="Ignore" />
+                <ui:Label text="清除" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+        <ui:VisualElement name="summary" class="bar summary">
+            <ui:VisualElement class="counter">
+                <ui:VisualElement class="icon list" />
+                <ui:Label text="全部" />
+                <ui:Label name="count-all" text="0" class="number" />
+            </ui:VisualElement>
+            <ui:VisualElement class="divider" />
+            <ui:VisualElement class="counter">
+                <ui:VisualElement class="icon severity log-type-log" />
+                <ui:Label text="Log" />
+                <ui:Label name="count-log" text="0" class="number" />
+            </ui:VisualElement>
+            <ui:VisualElement class="divider" />
+            <ui:VisualElement class="counter">
+                <ui:VisualElement class="icon severity log-type-warning" />
+                <ui:Label text="Warning" />
+                <ui:Label name="count-warning" text="0" class="number" />
+            </ui:VisualElement>
+            <ui:VisualElement class="divider" />
+            <ui:VisualElement class="counter">
+                <ui:VisualElement class="icon severity log-type-error" />
+                <ui:Label text="Error" />
+                <ui:Label name="count-error" text="0" class="number" />
+            </ui:VisualElement>
+            <ui:VisualElement class="divider" />
+            <ui:VisualElement class="counter">
+                <ui:VisualElement class="icon severity log-type-exception" />
+                <ui:Label text="Exception" />
+                <ui:Label name="count-exception" text="0" class="number" />
+            </ui:VisualElement>
+            <ui:VisualElement class="divider assert-only" />
+            <ui:VisualElement class="counter assert-only">
+                <ui:VisualElement class="icon severity log-type-assert" />
+                <ui:Label text="Assert" />
+                <ui:Label name="count-assert" text="0" class="number" />
+            </ui:VisualElement>
+            <ui:VisualElement class="spacer" />
+            <ui:Label name="summary-visible" text="可见 0 / 总计 0" />
+        </ui:VisualElement>
+        <ui:VisualElement class="filters">
+            <ui:VisualElement class="bar">
+                <ui:Label text="视图" class="caption" />
+                <ui:DropdownField name="mode-menu" class="mode-field" />
+                <ui:VisualElement class="divider" />
+                <tdebug:TDebugSwitch name="stack-switch" label="堆叠" value="true" tooltip="合并相同日志并显示次数，树状模式始终堆叠" />
+                <ui:DropdownField name="stack-key-menu" class="stack-field" tooltip="堆叠键" />
+                <ui:VisualElement class="divider" />
+                <ui:Label text="排序" class="caption" />
+                <ui:DropdownField name="sort-menu" class="sort-field" />
+                <ui:VisualElement class="spacer" />
+                <ui:VisualElement class="divider" />
+                <tdebug:TDebugSwitch name="auto-scroll-switch" label="自动滚动" value="true" tooltip="平面模式收到新日志时滚动到最新位置" />
+            </ui:VisualElement>
+            <ui:VisualElement class="bar">
+                <ui:VisualElement class="search">
+                    <ui:TextField name="text-filter-field" placeholder-text="搜索消息、来源或方法" tooltip="搜索消息、来源或方法" />
+                    <ui:VisualElement class="icon magnifier" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="divider" />
+                <ui:Label text="Tag" class="caption" />
+                <ui:TextField name="tag-filter-field" class="tag-field" />
+                <ui:VisualElement class="divider" />
+                <ui:Label text="最低级别" class="caption" />
+                <ui:IntegerField name="level-field" class="level-field" />
+                <ui:VisualElement class="divider" />
+                <ui:DropdownField name="log-type-filter" class="type-field" tooltip="按日志类型过滤" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="content-area">
+            <ui:VisualElement name="mode-unity-container" class="mode-container">
+                <ui:ListView name="flat-log-list" class="log-list" fixed-item-height="48" virtualization-method="FixedHeight" />
+            </ui:VisualElement>
+            <ui:VisualElement name="mode-hierarchy-container" class="mode-container">
+                <ui:VisualElement class="bar tree-toolbar">
+                    <ui:Label text="命名空间  ›  类型  ›  方法  ›  代码块  ›  日志" />
+                    <ui:VisualElement class="spacer" />
+                    <ui:Button name="tree-expand-all-button" text="全部展开" class="action" />
+                    <ui:VisualElement class="divider" />
+                    <ui:Button name="tree-collapse-all-button" text="全部折叠" class="action" />
+                </ui:VisualElement>
+                <ui:ListView name="hierarchy-tree" class="log-list" fixed-item-height="26" virtualization-method="FixedHeight" />
+            </ui:VisualElement>
+            <ui:VisualElement name="empty-state" class="empty-state" picking-mode="Ignore">
+                <ui:VisualElement class="icon terminal" />
+                <ui:Label name="empty-title" text="暂无日志" class="empty-title" />
+                <ui:Label name="empty-description" text="运行项目或发送自检日志，查看输出。" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="detail-panel" class="detail-panel">
+            <ui:VisualElement class="bar detail-header">
+                <ui:VisualElement class="icon document" />
+                <ui:Label text="日志详情" class="detail-caption" />
+                <ui:VisualElement class="spacer" />
+                <ui:Button name="copy-button" class="action" tooltip="复制详情">
+                    <ui:VisualElement class="icon copy" picking-mode="Ignore" />
+                    <ui:Label text="复制" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="open-source-button" class="action" tooltip="打开日志所在的源文件">
+                    <ui:VisualElement class="icon code" picking-mode="Ignore" />
+                    <ui:Label text="打开源码" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="ping-button" class="action" tooltip="定位日志上下文对象">
+                    <ui:VisualElement class="icon target" picking-mode="Ignore" />
+                    <ui:Label text="定位对象" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:ScrollView name="detail-scroll" class="detail-scroll" horizontal-scroller-visibility="Hidden">
+                <ui:VisualElement class="detail-line">
+                    <ui:VisualElement name="detail-icon" class="severity icon hidden" />
+                    <ui:Label name="detail-message" text="选择一条日志查看完整信息" class="detail-message" />
+                </ui:VisualElement>
+                <ui:Label name="detail-meta" class="detail-meta" />
+                <ui:Label name="detail-source" class="detail-source" />
+                <ui:Label name="detail-count" class="detail-count" />
+            </ui:ScrollView>
+        </ui:VisualElement>
+        <ui:VisualElement class="bar statusbar">
+            <ui:VisualElement class="icon history" />
+            <ui:Label name="status-history" text="运行时历史 0 / 0" />
+            <ui:VisualElement class="divider" />
+            <ui:Label name="status-dropped" text="丢弃 0" />
+            <ui:VisualElement class="divider" />
+            <ui:Label name="status-pending" text="待处理 0" />
+            <ui:Label name="status-paused" class="status-warn truncate" />
+            <ui:VisualElement class="spacer" />
+            <ui:Label name="status-mode" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
