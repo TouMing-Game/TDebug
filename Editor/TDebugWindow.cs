@@ -13,12 +13,12 @@ namespace TDebug.Editor
     /// <summary>使用 UI Toolkit 展示 TDebug 日志、统计和过滤控制的编辑器窗口。</summary>
     public sealed partial class TDebugWindow : EditorWindow
     {
-        /// <summary>窗口布局资源路径。</summary>
-        private const string WindowUxmlPath = "Assets/Plugins/TDebug/Editor/UI/TDebugWindow.uxml";
-        /// <summary>平面日志行模板路径。</summary>
-        private const string LogRowUxmlPath = "Assets/Plugins/TDebug/Editor/UI/TDebugLogRow.uxml";
-        /// <summary>树节点行模板路径。</summary>
-        private const string TreeRowUxmlPath = "Assets/Plugins/TDebug/Editor/UI/TDebugTreeNodeRow.uxml";
+        /// <summary>窗口布局的 GUID，用于定位 Assets 或 Packages 中的资源。</summary>
+        private const string WindowUxmlGuid = "6d928bd4328f16f42a259ba698c3fa17";
+        /// <summary>平面日志行模板的 GUID。</summary>
+        private const string LogRowUxmlGuid = "a80a847d1397eca4f9e783d91694eddd";
+        /// <summary>树节点行模板的 GUID。</summary>
+        private const string TreeRowUxmlGuid = "e832cb581df98a140a9237a341c7512c";
         /// <summary>窗口最多保留的日志快照数量。</summary>
         private const int MaxSnapshotCount = 5000;
         /// <summary>实时刷新的最小间隔，单位秒。</summary>
@@ -410,17 +410,18 @@ namespace TDebug.Editor
         /// <summary>加载窗口和行模板资源。</summary>
         private bool LoadAssets()
         {
-            _windowAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(WindowUxmlPath);
-            _logRowAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(LogRowUxmlPath);
-            _treeRowAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(TreeRowUxmlPath);
+            _windowAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(AssetDatabase.GUIDToAssetPath(WindowUxmlGuid));
+            _logRowAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(AssetDatabase.GUIDToAssetPath(LogRowUxmlGuid));
+            _treeRowAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(AssetDatabase.GUIDToAssetPath(TreeRowUxmlGuid));
 
+            // 窗口布局和两种行模板均可用时继续初始化，否则提示资源缺失。
             if (_windowAsset != null && _logRowAsset != null && _treeRowAsset != null)
             {
                 return true;
             }
 
             rootVisualElement.Add(new HelpBox(
-                $"TDebug UI 资源缺失，请检查 {WindowUxmlPath}、{LogRowUxmlPath} 和 {TreeRowUxmlPath}。",
+                "TDebug UI 资源缺失，请检查 Editor/UI 下的三个 UXML 文件及其 .meta 文件。",
                 HelpBoxMessageType.Error));
             TDebug.LogError("TDebug UI 资源加载失败，窗口停止初始化。");
             return false;
