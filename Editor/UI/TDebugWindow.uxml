@@ -2,9 +2,7 @@
     <ui:Style src="TDebugWindow.uss" />
     <ui:VisualElement name="tdebug-root" class="tdebug-root">
         <ui:VisualElement class="bar topbar">
-            <ui:VisualElement class="brand">
-                <ui:VisualElement class="icon terminal" />
-            </ui:VisualElement>
+            <ui:VisualElement name="suite-icon" class="suite-icon" picking-mode="Ignore" />
             <ui:Label text="TDebug" class="brand-title" />
             <ui:Label name="state-label" text="●  编辑模式" class="state-chip" />
             <ui:VisualElement class="divider" />

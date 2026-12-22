@@ -40,6 +40,8 @@ namespace TDebug.Editor
 
         /// <summary>窗口布局的 GUID，用于定位 Assets 或 Packages 中的资源。</summary>
         private const string WindowUxmlGuid = "6d928bd4328f16f42a259ba698c3fa17";
+        // 套件图标随 TDebug 发布，按 GUID 查找以兼容不同安装位置。
+        private const string SuiteIconGuid = "6ed99c7321c34b93a506c32ed0c826fb";
         /// <summary>平面日志行模板的 GUID。</summary>
         private const string LogRowUxmlGuid = "a80a847d1397eca4f9e783d91694eddd";
         /// <summary>树节点行模板的 GUID。</summary>
@@ -221,13 +223,16 @@ namespace TDebug.Editor
         [MenuItem("Window/TDebug")]
         internal static void Open()
         {
-            TDebugWindow window = GetWindow<TDebugWindow>("TDebug");
+            TDebugWindow window = GetWindow<TDebugWindow>();
             window.minSize = new Vector2(820f, 460f);
         }
 
         /// <summary>订阅运行时日志和播放模式事件。</summary>
         private void OnEnable()
         {
+            string iconPath = AssetDatabase.GUIDToAssetPath(SuiteIconGuid);
+            var icon = string.IsNullOrEmpty(iconPath) ? null : AssetDatabase.LoadAssetAtPath<Texture2D>(iconPath);
+            titleContent = new GUIContent("TDebug", icon);
             Current = this;
             _settings = TDebugWindowSettings.instance;
             TDebug.LogReceived += OnLogReceived;
@@ -265,6 +270,12 @@ namespace TDebug.Editor
 
             rootVisualElement.Clear();
             _windowAsset.CloneTree(rootVisualElement);
+            if (titleContent.image is Texture2D icon)
+            {
+                rootVisualElement
+                    .Q("suite-icon")
+                    .style.backgroundImage = icon;
+            }
 
             if (!BindControls())
             {

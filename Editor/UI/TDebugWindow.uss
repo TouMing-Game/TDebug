@@ -1,12 +1,17 @@
 /* 窗口与两种行模板共用色板。 */
 .tdebug-root, .data-row {
-    --ink: #e4e9ed;
-    --muted: #adbbc8;
-    --mint: #52e6c0;
-    --edge: #38414a;
-    --surface: #20262b;
-    --base: #15191d;
-    font-size: 14px;
+    --base: #1d2025;
+    --surface: #262a31;
+    --header: #30353e;
+    --edge: #48515f;
+    --outline: #626d7c;
+    --ink: #eef2f8;
+    --muted: #b5bfcc;
+    --accent: #88baff;
+    --primary: #326fd5;
+    --selected: #284873;
+    --hover: #394452;
+    font-size: 13px;
     color: var(--ink);
 }
 .tdebug-root {
@@ -33,7 +38,7 @@
     width: 1px;
     flex-shrink: 0;
     margin: 0 14px;
-    background-color: #48515a;
+    background-color: var(--outline);
 }
 .truncate {
     min-width: 0;
@@ -48,22 +53,18 @@
     border-bottom-color: var(--edge);
 }
 .topbar {
-    height: 44px;
-    background-color: #1b2025;
+    height: 48px;
+    background-color: var(--header);
 }
-.brand {
-    width: 30px;
+.suite-icon {
+    width: 26px;
     height: 26px;
-    border-width: 1px;
-    border-color: #38b99b;
-    border-radius: 5px;
-    background-color: #173630;
-    align-items: center;
-    justify-content: center;
-    margin-right: 9px;
+    flex-shrink: 0;
+    margin-right: 8px;
+    -unity-background-scale-mode: scale-to-fit;
 }
 .brand-title {
-    font-size: 19px;
+    font-size: 18px;
     -unity-font-style: bold;
     color: #ffffff;
 }
@@ -72,7 +73,7 @@
     color: #c3cfd7;
     font-size: 13px;
 }
-.topbar .state-playing { color: var(--mint); }
+.topbar .state-playing { color: #7aebbf; }
 .topbar .state-paused, .status-warn { color: #ffcb72; }
 .tdebug-root .action, .tdebug-root .tdebug-switch, .data-row .expand-button {
     flex-direction: row;
@@ -85,28 +86,29 @@
     height: 28px;
     padding: 0 8px;
     margin: 0;
-    font-size: 14px;
+    font-size: 13px;
     flex-shrink: 0;
 }
-.topbar .tdebug-switch { padding: 0 13px; }
+.topbar .tdebug-switch { padding: 0 8px; }
 .tdebug-root .action:hover, .tdebug-root .tdebug-switch:hover, .data-row .expand-button:hover {
-    background-color: #313b43;
+    background-color: var(--hover);
 }
 .tdebug-root .action:active, .tdebug-root .tdebug-switch:active {
-    background-color: #384f51;
+    background-color: var(--selected);
+}
+.tdebug-root .action {
+    border-width: 1px;
+    border-color: var(--outline);
+    background-color: var(--surface);
+    margin-left: 6px;
 }
 .tdebug-root .primary {
-    border-width: 1px;
-    border-color: #308b79;
-    color: var(--mint);
-    background-color: #18332e;
-    margin: 0 6px;
+    border-color: #629eff;
+    color: white;
+    background-color: var(--primary);
     -unity-font-style: bold;
 }
-.tdebug-root .primary:hover {
-    background-color: #215246;
-    border-color: var(--mint);
-}
+.tdebug-root .primary:hover { background-color: #4183ed; border-color: var(--accent); }
 .tdebug-root #clear-button:hover { color: #ff948f; background-color: #46282a; }
 .tdebug-root .tdebug-switch__dot {
     width: 30px;
@@ -120,7 +122,7 @@
     background-position: left center;
 }
 .tdebug-switch--on .tdebug-switch__dot {
-    background-color: #32cfa8;
+    background-color: #478cff;
     background-position: right center;
 }
 .tdebug-root .tdebug-switch:disabled, .tdebug-root .action:disabled { opacity: 0.52; }
@@ -128,7 +130,7 @@
 /* 统计与筛选 */
 .summary {
     height: 40px;
-    background-color: #191d21;
+    background-color: var(--surface);
 }
 .assert-only { display: none; }
 .with-assert .assert-only { display: flex; }
@@ -141,7 +143,7 @@
 #summary-visible { color: #c8d3dc; }
 .filters {
     flex-shrink: 0;
-    background-color: #191e22;
+    background-color: var(--surface);
     padding: 5px 0 7px;
 }
 .filters .bar { height: 37px; }
@@ -161,15 +163,15 @@
     margin: 0;
     padding: 0 8px;
     border-width: 1px;
-    border-color: #505c66;
+    border-color: var(--outline);
     border-radius: 5px;
-    background-color: #20262b;
+    background-color: var(--base);
     color: var(--ink);
 }
 .filters .unity-base-popup-field__text { color: var(--ink); }
 .filters .unity-base-popup-field__arrow { -unity-background-image-tint-color: #c4d1da; }
 .filters .unity-base-field:hover .unity-base-field__input { border-color: #7c929e; }
-.filters .unity-base-field:focus .unity-base-field__input { border-color: var(--mint); }
+.filters .unity-base-field:focus .unity-base-field__input { border-color: var(--accent); }
 .filters .mode-field { width: 15%; min-width: 108px; }
 .filters .stack-field { width: 17%; min-width: 116px; margin-left: 13px; }
 .filters .sort-field { width: 15%; min-width: 94px; }
@@ -186,7 +188,14 @@
     min-height: 0;
     flex-grow: 1;
     flex-basis: 0;
-    background-color: var(--base);
+    background-color: var(--surface);
+}
+.content-area {
+    margin: 8px 10px 0;
+    border-width: 1px;
+    border-color: var(--edge);
+    border-radius: 5px;
+    overflow: hidden;
 }
 .log-list { border-width: 0; }
 .log-list .unity-list-view__empty-label { display: none; }
@@ -200,23 +209,23 @@
     color: #c1cbd4;
     background-color: var(--surface);
 }
-.tree-toolbar .action { color: var(--mint); height: 24px; }
+.tree-toolbar .action { color: var(--accent); height: 24px; }
 .tree-toolbar .divider { height: 13px; margin: 0 3px; }
 .data-row {
     flex-grow: 1;
     padding-right: 14px;
     border-bottom-width: 1px;
-    border-bottom-color: #2b3238;
+    border-bottom-color: #3b424d;
     border-left-width: 3px;
     border-left-color: transparent;
     color: var(--muted);
     font-size: 12px;
 }
-.data-row:hover { background-color: #222a31; }
+.data-row:hover { background-color: var(--hover); }
 .log-list .unity-collection-view__item--selected .data-row {
-    background-color: #193b37;
-    border-left-color: var(--mint);
-    border-bottom-color: #2e5d54;
+    background-color: var(--selected);
+    border-left-color: var(--accent);
+    border-bottom-color: #41659c;
 }
 .row-title {
     color: var(--ink);
@@ -304,9 +313,9 @@
 .row-main { flex-grow: 1; flex-basis: 0; min-width: 0; height: 40px; justify-content: center; }
 .row-main .row-title { flex-grow: 0; flex-basis: 20px; }
 .row-meta { height: 17px; font-size: 12px; }
-.row-meta .tag-label { margin: 0 10px; max-width: 140px; flex-shrink: 0; color: var(--mint); }
+.row-meta .tag-label { margin: 0 10px; max-width: 140px; flex-shrink: 0; color: var(--accent); }
 .source-label { flex-grow: 1; flex-basis: 0; }
-.data-row .count-label { color: var(--mint); }
+.data-row .count-label { color: var(--accent); }
 .data-row .frame-label, .data-row .time-label {
     min-width: 72px;
     -unity-text-align: middle-right;
@@ -334,24 +343,24 @@
     height: 22%;
     min-height: 142px;
     max-height: 166px;
-    margin: 4px 6px 6px;
-    background-color: #191e22;
+    margin: 8px 10px;
+    background-color: var(--surface);
     border-width: 1px;
-    border-color: #414c54;
-    border-radius: 7px;
+    border-color: var(--edge);
+    border-radius: 5px;
     overflow: hidden;
 }
 .detail-panel.idle { min-height: 78px; height: 78px; }
 .detail-header {
-    height: 41px;
-    background-color: var(--surface);
+    height: 40px;
+    background-color: var(--header);
 }
 .detail-caption { font-size: 14px; -unity-font-style: bold; }
 .detail-header .action {
     height: 27px;
     margin-left: 8px;
     border-width: 1px;
-    border-color: #505d68;
+    border-color: var(--outline);
     font-size: 13px;
 }
 .detail-scroll { flex-grow: 1; }
@@ -369,11 +378,11 @@
     color: #bfccd9;
     margin-top: 6px;
 }
-.detail-scroll .detail-source { color: var(--mint); }
+.detail-scroll .detail-source { color: var(--accent); }
 .idle .detail-meta, .idle .detail-count, .idle .detail-source { display: none; }
 .statusbar {
     height: 30px;
-    background-color: #1b2025;
+    background-color: var(--header);
     border-top-width: 1px;
     border-top-color: var(--edge);
     color: #c0ccd6;
@@ -396,11 +405,11 @@
     background-image: url("Icons/TDebugIcon_Terminal.svg");
     margin-right: 0;
 }
-.icon.document, .icon.terminal, .icon.send { -unity-background-image-tint-color: var(--mint); }
+.icon.document, .icon.terminal { -unity-background-image-tint-color: var(--accent); }
 .empty-state .terminal { width: 32px; height: 32px; }
 .icon.import { background-image: url("Icons/TDebugIcon_Import.svg"); }
 .icon.export { background-image: url("Icons/TDebugIcon_Export.svg"); }
-.icon.send { background-image: url("Icons/TDebugIcon_Send.svg"); }
+.icon.send { -unity-background-image-tint-color: white; background-image: url("Icons/TDebugIcon_Send.svg"); }
 .icon.clear { background-image: url("Icons/TDebugIcon_Clear.svg"); }
 .icon.list { background-image: url("Icons/TDebugIcon_List.svg"); }
 .icon.magnifier { background-image: url("Icons/TDebugIcon_Search.svg"); }
@@ -416,7 +425,7 @@
 .log-type-exception .severity, .severity.log-type-exception { background-image: url("Icons/TDebugIcon_Exception.svg"); }
 .log-type-assert .severity, .severity.log-type-assert {
     background-image: url("Icons/TDebugIcon_Code.svg");
-    -unity-background-image-tint-color: var(--mint);
+    -unity-background-image-tint-color: var(--accent);
 }
 
 /* 窄窗口收紧间距，保留筛选与日志列。 */
@@ -437,23 +446,25 @@
 .compact .detail-panel { min-height: 146px; }
 .compact .detail-panel.idle { min-height: 70px; height: 70px; }
 .compact .summary { height: 34px; }
-.compact .topbar { height: 38px; }
+.compact .topbar { height: 42px; }
+.compact .topbar .action { margin-left: 4px; }
+.compact .topbar .icon { margin-right: 3px; }
 .compact .filters .bar { height: 33px; }
 .compact .statusbar { height: 24px; }
 .tdebug-root .hidden { display: none; }
 
 /* 下拉弹层挂在窗口面板上，独立于根控件。 */
 .unity-base-dropdown__container-outer {
-    background-color: #20262b;
+    background-color: #262a31;
     border-width: 1px;
-    border-color: #505c66;
+    border-color: #626d7c;
     border-radius: 5px;
     padding: 3px;
 }
-.unity-base-dropdown__container-inner, .unity-base-dropdown__item { background-color: #20262b; }
-.unity-base-dropdown__item:hover { background-color: #285048; }
-.unity-base-dropdown__label { color: #e4e9ed; font-size: 13px; }
-.unity-base-dropdown__checkmark { -unity-background-image-tint-color: #52e6c0; }
+.unity-base-dropdown__container-inner, .unity-base-dropdown__item { background-color: #262a31; }
+.unity-base-dropdown__item:hover { background-color: #284873; }
+.unity-base-dropdown__label { color: #eef2f8; font-size: 13px; }
+.unity-base-dropdown__checkmark { -unity-background-image-tint-color: #88baff; }
 
 /* 可叠加的日志类型过滤 */
 .summary .counter {
@@ -464,14 +475,14 @@
     flex-shrink: 0;
     border-radius: 5px;
     border-width: 1px;
-    border-color: #58636b;
-    background-color: #20262b;
+    border-color: var(--outline);
+    background-color: var(--base);
     color: var(--ink);
     opacity: 0.58;
 }
 .summary .counter .number { margin-left: 7px; font-size: 14px; }
 .summary .counter.selected, .summary .counter:hover, .summary .filter-all { opacity: 1; }
-.summary .filter-all.selected { border-color: #50cbb2; background-color: #18332e; }
+.summary .filter-all.selected { border-color: #629eff; background-color: var(--primary); }
 .summary .filter-log.selected { border-color: #63b6f5; background-color: #1c3448; }
 .summary .filter-warning.selected { border-color: #efb942; background-color: #392f1c; }
 .summary .filter-error.selected { border-color: #ed736d; background-color: #402628; }
