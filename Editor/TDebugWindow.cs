@@ -40,8 +40,8 @@ namespace TDebug.Editor
 
         /// <summary>窗口布局的 GUID，用于定位 Assets 或 Packages 中的资源。</summary>
         private const string WindowUxmlGuid = "6d928bd4328f16f42a259ba698c3fa17";
-        // 套件图标随 TDebug 发布，按 GUID 查找以兼容不同安装位置。
-        private const string SuiteIconGuid = "6ed99c7321c34b93a506c32ed0c826fb";
+        // 窗口页签与标题栏共用本插件的图标，按 GUID 兼容不同安装位置。
+        private const string WindowIconGuid = "98d2bd09b99d4457aceff274d71aa234";
         /// <summary>平面日志行模板的 GUID。</summary>
         private const string LogRowUxmlGuid = "a80a847d1397eca4f9e783d91694eddd";
         /// <summary>树节点行模板的 GUID。</summary>
@@ -230,7 +230,7 @@ namespace TDebug.Editor
         /// <summary>订阅运行时日志和播放模式事件。</summary>
         private void OnEnable()
         {
-            string iconPath = AssetDatabase.GUIDToAssetPath(SuiteIconGuid);
+            string iconPath = AssetDatabase.GUIDToAssetPath(WindowIconGuid);
             var icon = string.IsNullOrEmpty(iconPath) ? null : AssetDatabase.LoadAssetAtPath<Texture2D>(iconPath);
             titleContent = new GUIContent("TDebug", icon);
             Current = this;
