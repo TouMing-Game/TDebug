@@ -1,0 +1,1 @@
+Editor/UI/Icons/*.png -filter -diff -merge -text
