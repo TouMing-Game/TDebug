@@ -455,54 +455,6 @@
 .unity-base-dropdown__label { color: #e4e9ed; font-size: 13px; }
 .unity-base-dropdown__checkmark { -unity-background-image-tint-color: #52e6c0; }
 
-/* 本机服务面板 */
-.ai-panel {
-    flex-shrink: 0;
-    margin: 6px 8px;
-    padding: 3px 9px;
-    border-width: 1px;
-    border-color: #48535b;
-    border-radius: 7px;
-    background-color: #20262b;
-    font-size: 13px;
-}
-.ai-panel .ai-row { height: 33px; padding: 0; }
-.ai-panel .ai-port { width: 112px; margin: 0; }
-.ai-panel .unity-base-field__label { min-width: 36px; width: 36px; }
-.ai-panel .ai-url {
-    flex-grow: 1;
-    flex-basis: 0;
-    height: 26px;
-    padding: 0 10px;
-    border-radius: 4px;
-    background-color: #161d21;
-    color: var(--mint);
-}
-.ai-panel .ai-url, .ai-panel .ai-badge, .ai-panel .action.ai-copy {
-    border-width: 1px;
-    border-color: #4a5963;
-}
-.ai-panel .action.ai-copy {
-    margin-left: 7px;
-    background-color: #2a3239;
-    height: 26px;
-    font-size: 13px;
-}
-.ai-panel .action.ai-copy:hover { border-color: var(--mint); background-color: #344447; }
-.ai-panel .action.ai-expand { -unity-font-style: bold; padding: 0 8px 0 2px; margin-right: 5px; }
-.ai-panel .ai-badge {
-    margin-left: 12px;
-    padding: 2px 7px;
-    border-radius: 4px;
-    background-color: #303940;
-}
-.ai-panel .online { color: var(--mint); }
-.ai-panel #ai-notice { color: var(--muted); margin-right: 14px; }
-.ai-panel #ai-start { margin: 0; }
-.ai-panel #ai-warning { font-size: 12px; margin-left: 8px; }
-.ai-panel .divider { margin: 0 6px; }
-.ai-panel .tdebug-switch { font-size: 13px; padding: 0 6px; }
-
 /* 可叠加的日志类型过滤 */
 .summary .counter {
     height: 27px;

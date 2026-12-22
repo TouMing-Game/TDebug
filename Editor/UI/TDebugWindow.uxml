@@ -30,43 +30,6 @@
                 <ui:Label text="清除" picking-mode="Ignore" />
             </ui:Button>
         </ui:VisualElement>
-        <ui:VisualElement name="ai-panel" class="ai-panel">
-            <ui:VisualElement class="bar ai-row">
-                <ui:Button name="ai-expand" class="action ai-expand" text="▶  AI 接入" />
-                <ui:Label name="ai-state" text="●  已停止" />
-                <ui:Label name="ai-access" class="ai-badge" text="只读" />
-                <ui:VisualElement class="spacer" />
-                <ui:Label name="ai-notice" class="truncate" />
-                <ui:Button name="ai-start" text="启动服务" class="action primary" />
-            </ui:VisualElement>
-            <ui:VisualElement name="ai-body">
-                <ui:VisualElement class="bar ai-row">
-                    <ui:Label name="ai-url" class="ai-url truncate" />
-                    <ui:Button name="ai-copy" class="action ai-copy">
-                        <ui:VisualElement class="icon copy" picking-mode="Ignore" />
-                        <ui:Label text="复制 AI 链接" picking-mode="Ignore" />
-                    </ui:Button>
-                    <ui:Button name="ai-mcp" class="action ai-copy">
-                        <ui:VisualElement class="icon copy" picking-mode="Ignore" />
-                        <ui:Label text="复制 MCP 地址" picking-mode="Ignore" />
-                    </ui:Button>
-                    <ui:Button name="ai-token" class="action ai-copy">
-                        <ui:VisualElement class="icon copy" picking-mode="Ignore" />
-                        <ui:Label text="复制令牌" picking-mode="Ignore" />
-                    </ui:Button>
-                </ui:VisualElement>
-                <ui:VisualElement class="bar ai-row">
-                    <ui:IntegerField name="ai-port" label="端口" class="ai-port" />
-                    <ui:VisualElement class="divider" />
-                    <tdebug:TDebugSwitch name="ai-protect" label="令牌保护" tooltip="停止服务后可修改，启用后需使用 Bearer 令牌" />
-                    <tdebug:TDebugSwitch name="ai-auto" label="自动启动" tooltip="下次打开项目时以只读模式启动" />
-                    <ui:VisualElement class="divider" />
-                    <tdebug:TDebugSwitch name="ai-control" label="允许控制" tooltip="允许修改采集、转发和窗口暂停状态" />
-                    <ui:VisualElement class="spacer" />
-                    <ui:Label name="ai-warning" class="truncate" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
         <ui:VisualElement name="summary" class="bar summary">
             <ui:Button name="filter-all" class="counter filter-all" tooltip="恢复全部类型">
                 <ui:VisualElement class="icon list" picking-mode="Ignore" />

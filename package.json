@@ -1,11 +1,10 @@
 {
     "name": "com.touming-game.tdebug",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "displayName": "TDebug",
     "description": "Structured logging and a log viewer for the Unity Editor.",
     "unity": "6000.3",
     "dependencies": {
-        "com.unity.modules.vectorgraphics": "1.0.0",
-        "com.unity.nuget.newtonsoft-json": "3.0.2"
+        "com.unity.modules.vectorgraphics": "1.0.0"
     }
 }

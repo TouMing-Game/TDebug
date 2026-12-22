@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.Text;
 using UnityEditor;
 using UnityEditorInternal;
@@ -8,11 +9,35 @@ using UnityEngine;
 using UnityEngine.Pool;
 using UnityEngine.UIElements;
 
+[assembly: InternalsVisibleTo("TDebug.Tests.Editor")]
+[assembly: InternalsVisibleTo("TQA.Editor")]
+
 namespace TDebug.Editor
 {
     /// <summary>使用 UI Toolkit 展示 TDebug 日志、统计和过滤控制的编辑器窗口。</summary>
-    public sealed partial class TDebugWindow : EditorWindow
+    public sealed class TDebugWindow : EditorWindow
     {
+        /// <summary>已打开的窗口，不为读取状态而创建窗口。</summary>
+        internal static TDebugWindow Current { get; private set; }
+        /// <summary>暂停只影响窗口显示。</summary>
+        internal bool Paused => _paused;
+
+        /// <summary>刷新开关，不触发二次写入。</summary>
+        internal void SyncSwitches()
+        {
+            _enabledSwitch?.SetValueWithoutNotify(TDebug.Enabled);
+            _forwardSwitch?.SetValueWithoutNotify(TDebug.ForwardToUnity);
+            _pauseSwitch?.SetValueWithoutNotify(_paused);
+        }
+
+        /// <summary>统一处理窗口暂停并同步开关。</summary>
+        internal void ChangePause(bool paused)
+        {
+            if (_paused != paused)
+                SetPaused(paused);
+            SyncSwitches();
+        }
+
         /// <summary>窗口布局的 GUID，用于定位 Assets 或 Packages 中的资源。</summary>
         private const string WindowUxmlGuid = "6d928bd4328f16f42a259ba698c3fa17";
         /// <summary>平面日志行模板的 GUID。</summary>
@@ -250,7 +275,6 @@ namespace TDebug.Editor
             root.RegisterCallback<GeometryChangedEvent>(OnWindowResized);
             ConfigureLists();
             BindEvents();
-            BindAi(root);
             AttachDropdownMenus();
             ApplySettingsToControls();
             ClearDetail();
