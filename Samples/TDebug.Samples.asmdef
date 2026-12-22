@@ -1,0 +1,6 @@
+{
+    "name": "TDebug.Samples",
+    "rootNamespace": "TDebug.Samples",
+    "references": ["TDebug.Runtime"],
+    "autoReferenced": false
+}
